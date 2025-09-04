@@ -4,13 +4,18 @@ ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1
 
+# O professor não criou uma workdir chamada cacharro.
 WORKDIR /cacharro
+
+# Considerado opcional pelo professor, mas é útil
+RUN python -m pip install --upgrade pip
 
 COPY requirements.txt .
 
-RUN pip install --no-cache-dir -r requirements.txt
+# Anteriorment, havia --no-cache-dir aqui, mas o professor preferiu usar a variável PIP_NO_CACHE_DIR.
+RUN pip install -r requirements.txt
 
-COPY . .
+COPY app ./app
 
 EXPOSE 8000
 
