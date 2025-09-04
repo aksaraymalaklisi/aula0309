@@ -5,7 +5,6 @@ services:
     hostname: aula0309
     ports:
       - "8000:8000"
-    
     # Isso aqui foi feito puramente para permitir mudanças em tempo real no código. Normalmente, não se cria um volume para a pasta do código.
     volumes:
       - ./app:/cacharro/app:rw # O diretório atual (app) está sendo atrelado ao diretório da imagem construída.
