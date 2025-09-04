@@ -1,8 +1,16 @@
 services:
-  web:
+  api:
     build: .
     container_name: aula0309
+    hostname: aula0309
     ports:
       - "8123:8000"
-    restart: unless-stopped
     
+    # Isso aqui foi feito puramente para permitir mudanças em tempo real no código. Normalmente, não se cria um volume para a pasta do código.
+    volumes:
+      - ./app:/cacharro/app:rw # O diretório atual (app) está sendo atrelado ao diretório da imagem construída.
+    environment:
+      - PYTHONPATH=/app
+    restart: unless-stopped # O contêiner será reiniciado automaticamente, a não ser que seja parado manualmente. Isso não é necessário. 
+    # O Dockerfile já executa esse comando, mas toma prioridade se for executado aqui (note que, diferentemente do Dockerfile, foi preservado o --reload).
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload 
