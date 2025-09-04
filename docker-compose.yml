@@ -4,7 +4,7 @@ services:
     container_name: aula0309
     hostname: aula0309
     ports:
-      - "8123:8000"
+      - "8000:8000"
     
     # Isso aqui foi feito puramente para permitir mudanças em tempo real no código. Normalmente, não se cria um volume para a pasta do código.
     volumes:
