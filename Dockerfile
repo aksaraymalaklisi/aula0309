@@ -12,7 +12,7 @@ RUN python -m pip install --upgrade pip
 
 COPY requirements.txt .
 
-# Anteriorment, havia --no-cache-dir aqui, mas o professor preferiu usar a variável PIP_NO_CACHE_DIR.
+# Anteriormente, havia --no-cache-dir aqui, mas o professor preferiu usar a variável PIP_NO_CACHE_DIR.
 RUN pip install -r requirements.txt
 
 COPY app ./app
